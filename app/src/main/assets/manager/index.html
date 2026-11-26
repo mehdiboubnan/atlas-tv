@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="color-scheme" content="light">
+  <title>Atlas TV · Library</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/manager.css">
+  <script src="/manager.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to library</a>
+  <header class="app-bar">
+    <a class="brand" href="/" aria-label="Atlas TV library">
+      <svg class="brand-mark" width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 28h10M16 24v4M13 10l8 4.5-8 4.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Atlas TV</span>
+    </a>
+    <div class="app-bar-end"><span class="connection-note">Connected locally</span><button id="logout" class="button text-button" hidden>Disconnect</button></div>
+  </header>
+
+  <main id="boot" class="connect-view" aria-live="polite">
+    <div class="boot-content"><h1>Connecting to your TV</h1><p class="muted">Opening your library…</p><div class="skeleton boot-line" aria-hidden="true"></div><div class="skeleton boot-line short" aria-hidden="true"></div><button id="retry-boot" class="button primary" hidden>Try again</button></div>
+  </main>
+
+  <main id="pair-view" class="connect-view" hidden>
+    <section class="pair-content" aria-labelledby="pair-title">
+      <svg class="pair-mark" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="11" width="52" height="37" rx="8" stroke="currentColor" stroke-width="2"/><path d="M22 56h20M32 48v8M26 22l15 8-15 8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 id="pair-title">Connect to your TV</h1>
+      <p>Open <strong>Library → Manage from computer</strong> in Atlas TV, then enter the six-digit code shown on your TV.</p>
+      <form id="pair-form">
+        <label for="pair-code">TV connection code</label>
+        <input id="pair-code" class="code-input" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-describedby="pair-help pair-error" required>
+        <p id="pair-error" class="form-error" role="alert" hidden></p>
+        <button id="pair-submit" class="button primary" type="submit">Connect</button>
+      </form>
+      <p id="pair-help" class="caption muted">Your library stays on your TV. Keep Atlas TV open while managing it here.</p>
+    </section>
+  </main>
+
+  <div id="app" class="workspace" hidden>
+    <aside class="sidebar" aria-label="Playlists">
+      <div class="sidebar-heading"><h2>Playlists</h2><span id="playlist-count" class="sidebar-count"></span></div>
+      <nav id="playlist-list" class="playlist-list" aria-label="Choose a playlist"></nav>
+      <button id="add-sidebar" class="button add-playlist">Add playlist</button>
+      <p class="sidebar-help caption muted">Choose a playlist to organize it. Use <strong>Watch on TV</strong> to switch playback.</p>
+    </aside>
+    <main id="main" class="main-content" tabindex="-1">
+      <div class="mobile-playlists"><label for="playlist-picker">Playlist</label><div class="mobile-playlist-controls"><select id="playlist-picker" aria-label="Choose a playlist"></select><button id="add-mobile" class="button">Add playlist</button></div></div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden><p id="notice-text"></p><button id="dismiss-notice" class="button notice-dismiss" aria-label="Dismiss message">Dismiss</button></div>
+      <section id="imports-panel" class="imports-panel" aria-labelledby="imports-title" hidden>
+        <div class="imports-heading"><h2 id="imports-title">Playlist imports</h2><span id="imports-count" class="caption muted" role="status"></span></div>
+        <p class="caption muted">Your TV imports playlists in the background. You can keep browsing or close this page. Keep Atlas TV open on the TV.</p>
+        <ul id="imports-pending" class="import-list" aria-label="Active imports"></ul>
+        <details id="imports-history"><summary>Recent imports</summary><ul id="imports-recent" class="import-list" aria-label="Recent imports"></ul></details>
+        <p id="imports-error" class="form-error" role="alert" hidden></p>
+      </section>
+      <section id="empty-library" class="empty-library" aria-labelledby="empty-title" hidden><h1 id="empty-title">Your library starts here</h1><p class="muted">Add your M3U playlist or Xtream account. It will be saved on your TV, ready to switch to whenever you like.</p><button id="add-empty" class="button primary">Add playlist</button></section>
+      <section id="playlist-loading" class="playlist-loading" aria-label="Loading playlist" hidden><div class="skeleton loading-title"></div><div class="skeleton loading-subtitle"></div><div class="loading-rows"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></section>
+      <section id="playlist-view" aria-labelledby="playlist-name" hidden>
+        <header class="playlist-header">
+          <div class="playlist-heading"><div class="title-line"><h1 id="playlist-name"></h1><span id="active-badge" class="active-badge" hidden>On TV</span></div><p id="playlist-meta" class="muted source-meta"></p><p id="playlist-updated" class="caption muted"></p></div>
+          <div class="playlist-actions"><button id="activate-playlist" class="button primary">Watch on TV</button><button id="edit-playlist" class="button">Edit source</button><button id="refresh-playlist" class="button">Refresh source</button><button id="remove-playlist" class="button text-button danger">Remove</button></div>
+        </header>
+        <section class="groups-section" aria-labelledby="groups-title">
+          <div class="section-heading"><div><h2 id="groups-title">Channel groups</h2><p id="group-summary" class="caption muted"></p></div><button id="reload-groups" class="button text-button">Reload from TV</button></div>
+          <div class="group-filters"><div class="search-field"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><label for="group-search" class="sr-only">Search groups</label><input id="group-search" type="search" placeholder="Search groups" autocomplete="off"></div><label class="filter-label" for="visibility-filter"><span class="sr-only">Filter by visibility</span><select id="visibility-filter"><option value="all">All groups</option><option value="shown">Shown on TV</option><option value="hidden">Hidden on TV</option></select></label></div>
+          <div class="selection-toolbar" aria-label="Group selection and moves">
+            <div class="selection-summary"><label class="check-label"><input id="select-filtered" type="checkbox"><span id="select-filtered-label">Select all</span></label><span id="selected-count" class="caption muted">None selected</span><button id="clear-selection" class="button text-button" hidden>Clear selection</button></div>
+            <div id="selection-actions" class="selection-actions" hidden>
+              <div class="move-buttons" role="group" aria-label="Move selected groups"><button id="move-top" class="button" title="Move selected groups to the top">Top</button><button id="move-up" class="button" title="Move selected groups up">Up</button><button id="move-down" class="button" title="Move selected groups down">Down</button><button id="move-bottom" class="button" title="Move selected groups to the bottom">Bottom</button></div>
+              <div class="move-before"><div class="move-destination"><label for="move-target">Move selected groups before</label><select id="move-target"><option value="">Choose a group</option></select></div><button id="move-before" class="button">Move groups</button></div>
+              <div class="visibility-actions" role="group" aria-label="Set visibility of selected groups"><button id="show-selected" class="button">Show on TV</button><button id="hide-selected" class="button">Hide on TV</button></div>
+            </div>
+          </div>
+          <p id="groups-help" class="caption muted groups-help">Rename a group in place, or select several to move them together. Changes apply when you save.</p>
+          <div class="table-container"><table class="groups-table" aria-describedby="groups-help"><thead><tr><th class="selection-column"><span class="sr-only">Select</span></th><th class="position-column">Order</th><th scope="col">Group name</th><th scope="col" class="channels-column">Channels</th><th scope="col" class="visibility-column">On TV</th></tr></thead><tbody id="group-rows"></tbody></table><div id="no-groups" class="empty-groups" hidden><h3>No channel groups yet</h3><p class="muted">Refresh this source to check for channels from your provider.</p></div><div id="no-matches" class="empty-groups" hidden><h3>No matching groups</h3><p class="muted">Try another name or change the visibility filter.</p><button id="clear-filters" class="button">Clear filters</button></div></div>
+          <div class="save-bar"><div><p id="save-status">All changes saved</p><p id="save-detail" class="caption muted">Group names, order and visibility are saved on your TV.</p></div><div class="save-actions"><button id="reset-groups" class="button" disabled>Undo changes</button><button id="save-groups" class="button primary" disabled>Save changes</button></div></div>
+        </section>
+      </section>
+      <footer class="workspace-footer caption muted">Managed directly on your TV · Keep Atlas TV open</footer>
+    </main>
+  </div>
+
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title" aria-describedby="source-intro">
+    <form id="source-form">
+      <header class="dialog-header"><h2 id="source-title">Add playlist</h2><button id="close-source" class="button text-button" type="button">Cancel</button></header>
+      <p id="source-intro" class="muted">Connect your own source. Atlas TV saves it on this TV.</p>
+      <fieldset id="source-fields" class="source-fields">
+        <legend class="sr-only">Playlist source</legend>
+        <label for="source-name">Playlist name</label><input id="source-name" name="name" type="text" maxlength="120" placeholder="Living room playlist" autocomplete="off" required>
+        <fieldset class="source-type"><legend>Source type</legend><div class="type-options"><label><input type="radio" name="source-type" value="m3u" checked><span>M3U playlist</span></label><label><input type="radio" name="source-type" value="xtream"><span>Xtream account</span></label></div></fieldset>
+        <label id="endpoint-label" for="source-endpoint">Playlist URL</label><input id="source-endpoint" name="endpoint" type="url" maxlength="8192" placeholder="https://provider.example/playlist.m3u" autocomplete="off" spellcheck="false" inputmode="url" required><p id="endpoint-help" class="field-help caption muted">Enter the playlist link from your provider.</p>
+        <div id="xtream-fields" class="xtream-fields" hidden><div class="form-field"><label for="source-username">Username</label><input id="source-username" name="username" type="text" maxlength="4096" autocomplete="off" autocapitalize="none" spellcheck="false"></div><div class="form-field"><label for="source-password">Password</label><input id="source-password" name="password" type="password" maxlength="4096" autocomplete="new-password"><label class="check-label password-toggle"><input id="show-password" type="checkbox"><span>Show password</span></label></div></div>
+        <label for="guide-mode">TV guide</label><select id="guide-mode"><option value="auto">Find guide automatically</option><option id="keep-guide-option" value="keep" hidden>Keep saved guide</option><option value="manual">Use an XMLTV guide URL</option></select>
+        <div id="guide-url-field" class="form-field" hidden><label for="source-epg">XMLTV guide URL</label><input id="source-epg" name="epg" type="url" maxlength="8192" placeholder="https://provider.example/guide.xml" autocomplete="off" spellcheck="false" inputmode="url"></div>
+        <label id="activate-source-label" class="check-label activate-source-label"><input id="activate-source" type="checkbox"><span>Watch this playlist on TV after adding</span></label>
+      </fieldset>
+      <p id="source-error" class="form-error" role="alert" hidden></p><p id="source-progress" class="caption muted" role="status" hidden>Sending this playlist to your TV…</p>
+      <footer class="dialog-footer"><button id="source-submit" class="button primary" type="submit">Add playlist</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="remove-dialog" class="confirm-dialog" aria-labelledby="remove-title" aria-describedby="remove-description"><h2 id="remove-title">Remove playlist?</h2><p id="remove-description"></p><p class="caption muted">This removes the saved source and its local group preferences from this TV. Your provider subscription stays as it is.</p><p id="remove-error" class="form-error" role="alert" hidden></p><div class="dialog-footer"><button id="cancel-remove" class="button">Cancel</button><button id="confirm-remove" class="button destructive">Remove playlist</button></div></dialog>
+  <dialog id="draft-dialog" class="confirm-dialog" aria-labelledby="draft-title" aria-describedby="draft-description"><h2 id="draft-title">Save your group changes?</h2><p id="draft-description">You have unsaved changes to this playlist. Save them before continuing, or discard them.</p><div class="dialog-footer draft-actions"><button id="cancel-draft" class="button">Cancel</button><button id="discard-draft" class="button">Discard changes</button><button id="save-draft" class="button primary">Save and continue</button></div></dialog>
+  <noscript><p class="noscript">Turn on JavaScript in your browser to manage Atlas TV.</p></noscript>
+</body>
+</html>

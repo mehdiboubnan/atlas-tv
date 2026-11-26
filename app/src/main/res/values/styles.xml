@@ -1,0 +1,22 @@
+<resources>
+    <style name="AtlasTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#D5E0F8</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#0D0E12</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:alertDialogTheme">@style/AtlasDialog</item>
+    </style>
+    <style name="AtlasDialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#D5E0F8</item>
+        <item name="android:colorBackground">#18191F</item>
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:textColorPrimary">#F4F4F7</item>
+        <item name="android:textColorSecondary">#9597A4</item>
+        <item name="android:backgroundDimAmount">0.7</item>
+        <item name="android:windowMinWidthMajor">58%</item>
+        <item name="android:windowMinWidthMinor">58%</item>
+    </style>
+</resources>

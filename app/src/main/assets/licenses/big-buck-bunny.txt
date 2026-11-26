@@ -1,0 +1,8 @@
+Big Buck Bunny still
+(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org
+Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+https://peach.blender.org/about/
+
+Frame extracted from the public Big Buck Bunny HLS demo at 00:01:10 and resized for Atlas TV.
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
